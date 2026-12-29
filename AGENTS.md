@@ -41,7 +41,7 @@ Bei **jeder** abgeschlossenen Code-Änderung (Bugfix, Refactoring, UI-Update, Lo
 | :--- | :--- |
 | **App-Name** | BrotherHL6180DW |
 | **Application ID / Namespace** | `dev.mariolange.brotherhl6180dw` |
-| **Aktuelle Version** | `v.0.1.0-alpha` (`versionCode = 2`) |
+| **Aktuelle Version** | `v.0.2.0-alpha` (`versionCode = 3`) |
 | **SDK-Versionen** | `minSdk = 29`, `targetSdk = 34`, `compileSdk = 37` |
 | **Sprache & UI** | Kotlin `2.4.10`, Jetpack Compose (BOM `2026.08.00`), Material 3 (Dark Theme) |
 | **Toolchain** | AGP `9.4.1`, Gradle `9.7.1`, Java 11 Target (Daemon Toolchain `25`) |
@@ -73,9 +73,9 @@ Weitere technische Details zu IPP-Binärformat, PCL5e-Pipeline und Wi-Fi-Binding
 - **`pcl/`**:
   - `PclConverter.kt`: PDF-zu-PCL5e-Rasterizer mit `BufferedOutputStream` (32 KB), BT.601-Luminanz-Schwellenwert, Trailing-Whitespace-Trimming, TIFF-PackBits-RLE (`ESC*b2M`) und deterministischem Resource-Cleanup.
 - **`ui/`**:
-  - `theme/Theme.kt`: Material-3-Dark-Theme (`BrotherTheme`) und semantische `StatusColors`.
+  - `theme/Theme.kt` & `theme/Type.kt`: Hardware-inspiriertes Material-3-Dark-Theme (`BrotherTheme`, `LocalBrotherColors`, `BrotherTypography`, `TabularMetricStyle` mit `tnum`).
   - `settings/SettingsUiState.kt` & `SettingsViewModel.kt`: Unidirektionaler State-Flow (`StateFlow<SettingsUiState>` + `SharedFlow<SettingsEvent>`), keine Netzwerkanfragen pro Tastendruck.
-  - `settings/SettingsScreen.kt`: Modulare Compose-Karten (`PrinterStatusCard`, `ConnectionCard`, `DefaultPrintOptionsCard`, `ToolsDiagnosticsCard`, generisches `DropdownSetting<T>`) inkl. `@Preview`.
+  - `settings/SettingsScreen.kt`: Hardware-Frontpanel-Konsole (`PrinterFrontPanel`, 10-Segment-`TonerLevelGauge`, 3-Spalten-Telemetrie) + flache Hairline-Sektionen mit taktilen `SegmentedSetting`-/`TrayGridSetting`-Steuerungen und `DiagnosticActionRow`s inkl. `@Preview`.
 
 ---
 

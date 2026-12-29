@@ -4,13 +4,15 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,17 +26,22 @@ import dev.mariolange.brotherhl6180dw.ui.settings.SettingsEvent
 import dev.mariolange.brotherhl6180dw.ui.settings.SettingsScreen
 import dev.mariolange.brotherhl6180dw.ui.settings.SettingsViewModel
 import dev.mariolange.brotherhl6180dw.ui.theme.BrotherTheme
+import dev.mariolange.brotherhl6180dw.ui.theme.LocalBrotherColors
 
 /**
  * Configuration and diagnostics Activity launched from Android's system Printing settings.
  *
- * Kept intentionally thin: handles runtime permission checks, external browser intents,
- * and one-shot Toast notifications while delegating state and network work to [SettingsViewModel].
+ * Kept intentionally thin: enables dark edge-to-edge system bars, checks missing Wi-Fi
+ * permissions, opens the printer web console, and bridges [SettingsViewModel] to Compose.
  */
 class SettingsActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         requestMissingNetworkPermissions()
 
         setContent {
@@ -60,7 +67,7 @@ class SettingsActivity : ComponentActivity() {
             BrotherTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    color = LocalBrotherColors.current.chassis
                 ) {
                     SettingsScreen(
                         uiState = uiState,
