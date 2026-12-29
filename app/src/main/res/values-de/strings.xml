@@ -4,20 +4,26 @@
     <string name="ip_address_hint">Drucker IP (z.B. 192.168.10.160)</string>
     <string name="port_hint">Port (z.B. 80 oder 631)</string>
     <string name="save_settings">Speichern</string>
+    <string name="settings_saved">Einstellungen gespeichert</string>
     <string name="scan_subnet">Netzwerk scannen</string>
     <string name="test_connection">Verbindung testen</string>
     <string name="scanning">Suche&#8230;</string>
-    <string name="no_devices_found">Keine Drucker gefunden.</string>
+    <string name="no_devices_found">Keine Drucker im lokalen Netzwerk gefunden.</string>
     <string name="connection_success">Verbindung erfolgreich!</string>
     <string name="connection_failed">Verbindung fehlgeschlagen.</string>
+    <string name="error_enter_ip">Bitte eine Drucker-IP-Adresse eingeben.</string>
+    <string name="error_ip_not_configured">Drucker-IP ist nicht konfiguriert.</string>
+    <string name="error_no_print_data">Keine Dokumentdaten im Druckauftrag.</string>
+    <string name="error_unknown">Unbekannter Fehler</string>
     <string name="printer_name">Brother HL-6180DW</string>
     <string name="printer_description">Schwarz-Weiß Laserdrucker</string>
     <string name="port_default">80</string>
     <string name="print_test_page">Drucktest</string>
     <string name="found_printers">Gefundene Drucker:</string>
+    <string name="found_printer_port">Port %1$d</string>
     <string name="open_web_interface">Webinterface öffnen</string>
     <string name="testing">Prüfe&#8230;</string>
-    <string name="test_print_result">Druckergebnis: %1$d</string>
+    <string name="test_print_result">Drucktest gesendet (HTTP %1$d)</string>
     <string name="test_print_error">Druckfehler: %1$s</string>
     <string name="test_page_text">Brother HL-6180DW Drucktest\nErfolgreich verbunden via IPP!\n</string>
 
@@ -43,7 +49,13 @@
     <string name="density_dark">Dunkel (Kräftig)</string>
 
     <string name="section_printer_status">Live Drucker-Status</string>
+    <string name="status_no_ip">Noch keine Drucker-IP konfiguriert.</string>
+    <string name="status_loading_or_offline">Status wird geladen oder Drucker offline&#8230;</string>
     <string name="status_state">Status: %1$s</string>
+    <string name="printer_state_idle">Bereit</string>
+    <string name="printer_state_processing">Druckt</string>
+    <string name="printer_state_stopped">Gestoppt</string>
+    <string name="printer_state_unknown">Unbekannt</string>
     <string name="status_toner">Toner: %1$d%% (%2$s)</string>
     <string name="status_queue">Warteschlange: %1$d Jobs | Annahme: %2$s</string>
     <string name="status_speed">Geschwindigkeit: %1$d S./Min.</string>

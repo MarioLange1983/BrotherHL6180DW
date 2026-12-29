@@ -1,8 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    // alias(libs.plugins.google.gms.google.services)
 }
+
+val appVersionName = "v.0.1.0-alpha"
 
 android {
     namespace = "dev.mariolange.brotherhl6180dw"
@@ -12,38 +13,43 @@ android {
         applicationId = "dev.mariolange.brotherhl6180dw"
         minSdk = 29
         targetSdk = 34
-        versionCode = 1
-        versionName = "v.0.0.1-alpha"
+        versionCode = 2
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
-        getByName("release") {
+        release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Uses debug keystore for local unsigned alpha builds; override for Play/release distribution.
             signingConfig = signingConfigs.getByName("debug")
         }
-        release {
-            optimization {
-                enable = false
-            }
-        }
-        splits {
+    }
+
+    splits {
         abi {
             isEnable = true
             reset()
-            include(
-                "arm64-v8a",  "armeabi-v7a"
-            )
+            include("arm64-v8a", "armeabi-v7a")
             isUniversalApk = true
-            }
+        }
     }
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        compose = true
+    }
+}
 
 @Suppress("UnstableApiUsage")
 androidComponents {
@@ -52,29 +58,11 @@ androidComponents {
             val abi = output.filters
                 .find { it.filterType.name == "ABI" }
                 ?.identifier
-
-            if (abi != null) {
-                output.outputFileName.set(
-                    "BrotherHL6180DW_v0.0.1-alpha_${abi}.apk"
-                )
-            } else {
-                output.outputFileName.set(
-                    "BrotherHL6180DW_v0.0.1-alpha_universal.apk"
-                )
-            }
+            val suffix = abi ?: "universal"
+            output.outputFileName.set(
+                "BrotherHL6180DW_${appVersionName}_${suffix}.apk"
+            )
         }
-    }
-}
-
-
-
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-    buildFeatures {
-        compose = true
     }
 }
 
@@ -89,8 +77,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.google.material)
-    implementation(libs.compose.icons)
-    // implementation(libs.firebase.ai)
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
