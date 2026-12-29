@@ -533,7 +533,7 @@ private fun ConnectionSection(
                 shape = HardwareControlShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.cobalt,
-                    contentColor = palette.paperInk
+                    contentColor = palette.onAccent
                 ),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                 modifier = Modifier
@@ -719,7 +719,7 @@ private fun <T> SegmentedSetting(
                     Text(
                         text = text,
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (isSelected) palette.paperInk else palette.mutedSteel,
+                        color = if (isSelected) palette.onAccent else palette.mutedSteel,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -776,7 +776,7 @@ private fun TrayGridSetting(
                             Text(
                                 text = text,
                                 style = MaterialTheme.typography.labelMedium,
-                                color = if (isSelected) palette.paperInk else palette.mutedSteel,
+                                color = if (isSelected) palette.onAccent else palette.mutedSteel,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -966,10 +966,50 @@ private fun DiagnosticActionRow(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF14171B)
+@Preview(name = "Dark Online", showBackground = true, backgroundColor = 0xFF14171B)
 @Composable
 private fun SettingsScreenOnlinePreview() {
-    BrotherTheme {
+    BrotherTheme(darkTheme = true) {
+        SettingsScreen(
+            uiState = SettingsUiState(
+                ipAddress = "192.168.10.160",
+                port = "80",
+                defaultDuplex = DuplexMode.LONG_EDGE,
+                defaultTray = PaperTray.TRAY_1,
+                defaultQuality = PrintQuality.NORMAL_600,
+                defaultDensity = TonerDensity.MEDIUM,
+                printerInfo = PrinterIppInfo(
+                    makeAndModel = "Brother HL-6180DW series",
+                    state = PrinterState.IDLE,
+                    tonerLevel = 72,
+                    tonerName = "Black Toner Cartridge",
+                    acceptingJobs = true,
+                    queuedJobs = 0,
+                    speedPpm = 40
+                ),
+                connectionTestState = ConnectionTestState.SUCCESS
+            ),
+            onIpAddressChanged = {},
+            onPortChanged = {},
+            onDuplexChanged = {},
+            onTrayChanged = {},
+            onQualityChanged = {},
+            onDensityChanged = {},
+            onSaveClick = {},
+            onTestConnectionClick = {},
+            onRefreshStatusClick = {},
+            onPrintTestPageClick = {},
+            onOpenWebInterfaceClick = {},
+            onScanSubnetClick = {},
+            onDiscoveredPrinterClick = {}
+        )
+    }
+}
+
+@Preview(name = "Light Online", showBackground = true, backgroundColor = 0xFFF2F1EC)
+@Composable
+private fun SettingsScreenLightPreview() {
+    BrotherTheme(darkTheme = false) {
         SettingsScreen(
             uiState = SettingsUiState(
                 ipAddress = "192.168.10.160",

@@ -41,9 +41,9 @@ Bei **jeder** abgeschlossenen Code-Änderung (Bugfix, Refactoring, UI-Update, Lo
 | :--- | :--- |
 | **App-Name** | BrotherHL6180DW |
 | **Application ID / Namespace** | `dev.mariolange.brotherhl6180dw` |
-| **Aktuelle Version** | `v.0.2.0-alpha` (`versionCode = 3`) |
+| **Aktuelle Version** | `v.0.2.1-alpha` (`versionCode = 4`) |
 | **SDK-Versionen** | `minSdk = 29`, `targetSdk = 34`, `compileSdk = 37` |
-| **Sprache & UI** | Kotlin `2.4.10`, Jetpack Compose (BOM `2026.08.00`), Material 3 (Dark Theme) |
+| **Sprache & UI** | Kotlin `2.4.10`, Jetpack Compose (BOM `2026.08.00`), Material 3 (System Light/Dark Theme) |
 | **Toolchain** | AGP `9.4.1`, Gradle `9.7.1`, Java 11 Target (Daemon Toolchain `25`) |
 | **ABI-Splits** | `arm64-v8a`, `armeabi-v7a` + `isUniversalApk = true`, R8/ProGuard im Release aktiv |
 | **Protokolle** | IPP/1.1 über HTTP(S) (Port `80` / `631` / `443`, Port-80-Fallback), RAW TCP + PCL5e Mode 2 PackBits (z. B. Port `9100`) |
@@ -73,7 +73,7 @@ Weitere technische Details zu IPP-Binärformat, PCL5e-Pipeline und Wi-Fi-Binding
 - **`pcl/`**:
   - `PclConverter.kt`: PDF-zu-PCL5e-Rasterizer mit `BufferedOutputStream` (32 KB), BT.601-Luminanz-Schwellenwert, Trailing-Whitespace-Trimming, TIFF-PackBits-RLE (`ESC*b2M`) und deterministischem Resource-Cleanup.
 - **`ui/`**:
-  - `theme/Theme.kt` & `theme/Type.kt`: Hardware-inspiriertes Material-3-Dark-Theme (`BrotherTheme`, `LocalBrotherColors`, `BrotherTypography`, `TabularMetricStyle` mit `tnum`).
+  - `theme/Theme.kt` & `theme/Type.kt`: Hardware-inspiriertes adaptives Material-3-Theme (System Light/Dark via `isSystemInDarkTheme()`, `BrotherTheme`, `LocalBrotherColors`, `BrotherTypography`, `TabularMetricStyle` mit `tnum`).
   - `settings/SettingsUiState.kt` & `SettingsViewModel.kt`: Unidirektionaler State-Flow (`StateFlow<SettingsUiState>` + `SharedFlow<SettingsEvent>`), keine Netzwerkanfragen pro Tastendruck.
   - `settings/SettingsScreen.kt`: Hardware-Frontpanel-Konsole (`PrinterFrontPanel`, 10-Segment-`TonerLevelGauge`, 3-Spalten-Telemetrie) + flache Hairline-Sektionen mit taktilen `SegmentedSetting`-/`TrayGridSetting`-Steuerungen und `DiagnosticActionRow`s inkl. `@Preview`.
 

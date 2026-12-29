@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-val appVersionName = "v.0.2.0-alpha"
+val appVersionName = "v.0.2.1-alpha"
 
 android {
     namespace = "dev.mariolange.brotherhl6180dw"
@@ -13,7 +13,7 @@ android {
         applicationId = "dev.mariolange.brotherhl6180dw"
         minSdk = 29
         targetSdk = 34
-        versionCode = 3
+        versionCode = 4
         versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

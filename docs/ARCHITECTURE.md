@@ -91,7 +91,7 @@ Used when the user configures a non-IPP RAW TCP port (such as `9100`):
 - Streams through a 32 KB `BufferedOutputStream` with zero per-scanline String/ByteArray allocations.
 
 ### 6. UI Layer (`ui/`)
-- **`Theme.kt` & `Type.kt`**: Hardware-grounded dark palette (`LocalBrotherColors`: Chassis Slate `#14171B`, Panel Graphite `#1D2228`, Paper White `#F2F1EC`, Brother Cobalt `#1E6FD9`) and intentional typography with tabular numerals (`tnum`) for telemetry.
+- **`Theme.kt` & `Type.kt`**: Hardware-grounded adaptive Light/Dark palettes (`isSystemInDarkTheme()` → `LocalBrotherColors`: Dark Chassis Slate `#14171B` / Light Uncoated Paper `#F2F1EC`, Brother Cobalt `#1E6FD9` / `#1459B8`) and intentional typography with tabular numerals (`tnum`) for telemetry.
 - **`SettingsUiState.kt` & `SettingsViewModel.kt`**: Unidirectional data flow (`StateFlow<SettingsUiState>` + `SharedFlow<SettingsEvent>`). Network requests are only triggered on initial load, explicit Save / Refresh / Test Connection, or selecting a discovered printer—never on individual text-field keystrokes.
 - **`SettingsScreen.kt`**: Framed hardware front-panel console (`PrinterFrontPanel` with physical status LED, animated 10-segment `TonerLevelGauge`, and 3-column telemetry strip) above flat hairline-divided sections featuring one-tap tactile `SegmentedSetting` / `TrayGridSetting` controls and quiet `DiagnosticActionRow` utilities.
 
